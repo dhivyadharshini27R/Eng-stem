@@ -159,10 +159,6 @@ def fix_grammar(text):
         (r'\bshould\s+goes\b', 'should go'),
         (r'\bmust\s+goes\b', 'must go'),
 
-        # Article corrections
-        (r'\ba\s+([aeiou])', r'an \1'),
-        (r'\ban\s+([^aeiou\s])', r'a \1'),
-
         # Double negatives
         (r"\bdon't\s+never\b", "never"),
         (r"\bdon't\s+nothing\b", "don't do anything"),
@@ -184,10 +180,32 @@ def fix_grammar(text):
     for pattern, replacement in replacements:
         corrected = re.sub(pattern, replacement, corrected, flags=re.IGNORECASE)
 
-    # Preserve "I" as uppercase
-    corrected = re.sub(r'\bi\b', 'I', corrected)
-    # Fix "I" in the middle of words that got wrongly uppercased
-    corrected = re.sub(r'(\w)I(\w)', lambda m: m.group(1) + 'i' + m.group(2), corrected)
+    # --- Smart Article Correction (a/an) ---
+    # Words starting with vowel letters but consonant sounds
+    an_exceptions = {'unique', 'university', 'uniform', 'union', 'unit', 'united',
+                     'universal', 'useful', 'used', 'usual', 'usually', 'user',
+                     'one', 'once', 'european', 'unicorn', 'utensil'}
+    # Words starting with consonant letters but vowel sounds
+    a_exceptions = {'hour', 'honest', 'honour', 'honor', 'heir', 'herb',
+                    'homage', 'honestly', 'hourly', 'honorary'}
+
+    def fix_article(match):
+        article = match.group(1).lower()
+        word = match.group(2).lower()
+        original_word = match.group(2)
+        if article == 'a' and word[0] in 'aeiou' and word not in an_exceptions:
+            return f'an {original_word}'
+        elif article == 'an' and (word[0] not in 'aeiou' or word in an_exceptions):
+            if word in a_exceptions:
+                return f'an {original_word}'
+            if word[0] not in 'aeiou':
+                return f'a {original_word}'
+        return match.group(0)
+
+    corrected = re.sub(r'\b(a|an)\s+(\w+)', fix_article, corrected, flags=re.IGNORECASE)
+
+    # Preserve "I" as uppercase (only standalone "i")
+    corrected = re.sub(r'(?<![a-zA-Z])i(?![a-zA-Z])', 'I', corrected)
 
     # Capitalize first letter
     if corrected and corrected[0].islower():
@@ -373,19 +391,23 @@ def question():
 def result1():
     score = session.get("s1", 0)
     total = 10
+    pct = (score / total) * 100
 
-    if score == total:
-        grade = "O"
-        message = "🌟 Amazing! You're a GRAMMAR SUPERSTAR! You got every single question right! You're ready to take on bigger challenges. The world is yours! Keep shining bright! 🌟✨🎉"
-        emoji = "🏆"
-    elif score > 5:
-        grade = "A"
-        message = "💪 Great effort! You're learning really fast and doing wonderfully! Keep practicing and you'll master everything in no time. You're on the path to greatness! 🌈📚"
-        emoji = "⭐"
+    if pct == 100:
+        grade, emoji = "O", "🏆"
+        message = "🌟 Amazing! You're a GRAMMAR SUPERSTAR! Perfect score! Keep shining bright! 🌟✨🎉"
+    elif pct >= 80:
+        grade, emoji = "A+", "🌟"
+        message = "💪 Excellent work! You're almost perfect! Just a little more practice! 🌈📚"
+    elif pct >= 60:
+        grade, emoji = "A", "⭐"
+        message = "👏 Great effort! You're learning fast and doing well! Keep it up! 📖"
+    elif pct >= 40:
+        grade, emoji = "B", "📘"
+        message = "👍 Good try! Practice makes perfect — keep working on your grammar! 💪"
     else:
-        grade = "A+"
-        message = "🚀 Don't worry! Every expert was once a beginner. You're doing your BEST and that's what matters most! Keep trying, keep learning, and you'll amaze yourself! Never give up! 💖🌱"
-        emoji = "🌱"
+        grade, emoji = "C", "🌱"
+        message = "🚀 Don't worry! Every expert was once a beginner. Keep trying and you'll improve! 💖🌱"
 
     return render_template("result.html", session_num=1, score=score, total=total,
                            grade=grade, message=message, emoji=emoji, next_url="/question")
@@ -396,19 +418,23 @@ def result1():
 def result2():
     score = session.get("s2", 0)
     total = 20
+    pct = (score / total) * 100
 
-    if score == total:
-        grade = "O"
-        message = "🌟 OUTSTANDING! You conquered the hardest questions! You're a true language champion! Your dedication and hard work have paid off brilliantly! 🏅🎊✨"
-        emoji = "🏆"
-    elif score > 10:
-        grade = "A"
-        message = "💪 Fantastic work! You handled those tough questions like a pro! Keep pushing forward and you'll reach the top. Your effort is truly inspiring! 🌟📖"
-        emoji = "⭐"
+    if pct == 100:
+        grade, emoji = "O", "🏆"
+        message = "🌟 OUTSTANDING! You conquered the hardest questions! True champion! 🏅🎊✨"
+    elif pct >= 80:
+        grade, emoji = "A+", "🌟"
+        message = "💪 Excellent! You handled those tough questions brilliantly! 🌟📖"
+    elif pct >= 60:
+        grade, emoji = "A", "⭐"
+        message = "👏 Fantastic work! You're doing great with the hard questions! Keep going! 📖"
+    elif pct >= 40:
+        grade, emoji = "B", "📘"
+        message = "👍 Good effort on the tough section! More practice will get you there! 💪"
     else:
-        grade = "A+"
-        message = "🚀 Those were really tough questions and you gave it your best! That takes real courage! Keep practicing and you'll crack them all next time. Believe in yourself! 💖🔥"
-        emoji = "🌱"
+        grade, emoji = "C", "🌱"
+        message = "🚀 Those were really tough! Keep practicing and you'll crack them next time! 💖🔥"
 
     return render_template("result.html", session_num=2, score=score, total=total,
                            grade=grade, message=message, emoji=emoji, next_url="/question")
@@ -424,23 +450,33 @@ def final():
     max_total = 10 + 20 + 30
 
     # Grade for session 3
-    if s3 == 30:
+    pct3 = (s3 / 30) * 100
+    if pct3 == 100:
         g3 = "O"
-        m3 = "🌟 Perfect score in Session 3! You're absolutely brilliant!"
-    elif s3 > 15:
-        g3 = "A"
-        m3 = "💪 Great job in Session 3! You handled the hard questions well!"
-    else:
+        m3 = "🌟 Perfect score in Session 3! Absolutely brilliant!"
+    elif pct3 >= 80:
         g3 = "A+"
+        m3 = "💪 Excellent in Session 3! Nearly perfect!"
+    elif pct3 >= 60:
+        g3 = "A"
+        m3 = "👏 Great job in Session 3! Handled the hard questions well!"
+    elif pct3 >= 40:
+        g3 = "B"
+        m3 = "👍 Good effort in Session 3! Keep practicing!"
+    else:
+        g3 = "C"
         m3 = "🚀 Session 3 was tough but you tried your best! Keep going!"
 
-    # Overall message
-    if total >= 50:
-        overall = "🎉🏆 You are an ENGLISH CHAMPION! Your performance is absolutely outstanding! Keep up this incredible work! 🏆🎉"
-    elif total >= 30:
-        overall = "🌟 Wonderful performance! You're making amazing progress! Keep learning and growing every day! 🌟"
+    # Overall grade and message
+    overall_pct = (total / max_total) * 100
+    if overall_pct >= 90:
+        overall = "🎉🏆 You are an ENGLISH CHAMPION! Outstanding performance! 🏆🎉"
+    elif overall_pct >= 70:
+        overall = "🌟 Wonderful performance! You're making amazing progress! 🌟"
+    elif overall_pct >= 50:
+        overall = "👏 Good work! You're on the right track. Keep practicing! 💪"
     else:
-        overall = "💖 You showed great courage completing all sessions! Remember, learning is a journey, not a race. Keep practicing and you WILL improve! 💖"
+        overall = "💖 Great courage completing all sessions! Learning is a journey — keep practicing! 💖"
 
     return render_template("final.html", s1=s1, s2=s2, s3=s3, total=total,
                            max_total=max_total, g3=g3, m3=m3, overall=overall)

@@ -27,9 +27,9 @@
         <div class="glass-card-solid" style="width:100%; max-width:700px;">
 
             <div class="text-center mb-20">
-                <div style="font-size:3rem; margin-bottom:10px;">✏️</div>
+                <div style="font-size:3rem; margin-bottom:10px; filter: drop-shadow(0 0 10px rgba(52,211,153,0.4));">✏️</div>
                 <h1 class="page-title">Grammar Checker</h1>
-                <p style="color:#718096; font-size:0.9rem;">Type a sentence and I'll check if it's grammatically correct!</p>
+                <p style="color: var(--text-muted); font-size:0.9rem;">Type a sentence and I'll check if it's grammatically correct!</p>
             </div>
 
             <form method="post" id="grammar-form">
@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="text-center">
-                    <button type="submit" class="btn btn-success" style="width:100%; padding:16px;">
+                    <button type="submit" class="btn btn-success" id="check-grammar-btn" style="width:100%; padding:16px;">
                         🔍 Check Grammar
                     </button>
                 </div>
@@ -58,9 +58,9 @@
             <div class="result-box result-corrected">
                 <strong>🔧 Grammar Corrected!</strong>
                 <br><br>
-                <strong>Original:</strong> <span style="text-decoration: line-through; color:#e53e3e;">{{ original }}</span>
+                <strong>Original:</strong> <span style="text-decoration: line-through; opacity: 0.7;">{{ original }}</span>
                 <br>
-                <strong>Corrected:</strong> <span style="color:#38a169; font-weight:600;">{{ result }}</span>
+                <strong>Corrected:</strong> <span style="color: var(--neon-green); font-weight:600;">{{ result }}</span>
                 <br><br>
                 <em>💡 Tip: Pay attention to subject-verb agreement, capitalization, and punctuation!</em>
             </div>

@@ -40,7 +40,7 @@
 
             <!-- AI Answer -->
             <div class="chat-bubble chat-answer">
-                <div class="chat-label" style="color: var(--primary);">🤖 AI Answer:</div>
+                <div class="chat-label">🤖 AI Answer:</div>
                 {{ answer | safe }}
             </div>
             {% endif %}
@@ -55,16 +55,22 @@
                                   rows="3"></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">
+                    <button type="submit" class="btn btn-primary" id="ask-ai-btn" style="width:100%; padding:14px;">
                         🚀 Ask AI
                     </button>
                 </form>
 
-                <div class="text-center mt-10" style="margin-top: 16px;">
-                    <p style="color:#718096; font-size:0.8rem;">
-                        💡 Try asking about: <strong>grammar</strong>, <strong>tense</strong>, <strong>noun</strong>,
-                        <strong>verb</strong>, <strong>adjective</strong>, <strong>pronoun</strong>,
-                        <strong>vocabulary</strong>, <strong>spelling</strong>, <strong>punctuation</strong>
+                <div class="text-center" style="margin-top: 16px;">
+                    <p style="color: var(--text-muted); font-size:0.8rem;">
+                        💡 Try: <strong style="color: var(--neon-blue);">grammar</strong>,
+                        <strong style="color: var(--neon-purple);">tense</strong>,
+                        <strong style="color: var(--neon-green);">noun</strong>,
+                        <strong style="color: var(--neon-pink);">verb</strong>,
+                        <strong style="color: var(--neon-amber);">adjective</strong>,
+                        <strong style="color: var(--neon-blue);">pronoun</strong>,
+                        <strong style="color: var(--neon-purple);">vocabulary</strong>,
+                        <strong style="color: var(--neon-green);">spelling</strong>,
+                        <strong style="color: var(--neon-pink);">punctuation</strong>
                     </p>
                 </div>
             </div>

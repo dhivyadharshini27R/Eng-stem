@@ -27,7 +27,7 @@
         <div class="glass-card-solid" style="width:100%; max-width:650px;">
 
             <div class="text-center">
-                <span class="session-badge" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                <span class="session-badge">
                     🧩 Session {{ level }} of 3
                 </span>
 
@@ -38,15 +38,15 @@
                     <div class="progress-bar-fill" style="width: {{ progress }}%;"></div>
                 </div>
 
-                <p style="color:#718096; font-size:0.85rem; margin-bottom:20px;">
-                    Arrange these words into a correct sentence:
+                <p style="color: var(--text-muted); font-size:0.85rem; margin-bottom:20px;">
+                    Click the words below or type your answer to form a correct sentence:
                 </p>
             </div>
 
-            <!-- Jumbled Words as Chips -->
-            <div class="jumbled-words">
+            <!-- Jumbled Words as Clickable Chips -->
+            <div class="jumbled-words" id="word-chips">
                 {% for word in jumbled.split(' / ') %}
-                <span class="word-chip">{{ word }}</span>
+                <span class="word-chip" onclick="addWord(this)">{{ word }}</span>
                 {% endfor %}
             </div>
 
@@ -55,11 +55,20 @@
                 <div class="input-group">
                     <label for="answer">✍️ Your Answer</label>
                     <input type="text" name="answer" id="answer" class="input-field"
-                           placeholder="Type the correct sentence here..." autocomplete="off">
+                           placeholder="Click words above or type here..." autocomplete="off">
+                </div>
+
+                <div style="display:flex; gap:10px; margin-bottom:16px;">
+                    <button type="button" class="btn btn-warning" onclick="clearAnswer()" style="flex:1; padding:12px; font-size:0.85rem;">
+                        🔄 Clear
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="undoWord()" style="flex:1; padding:12px; font-size:0.85rem;">
+                        ↩️ Undo
+                    </button>
                 </div>
 
                 <div class="text-center">
-                    <button type="submit" class="btn btn-primary" style="width:100%; padding:16px;">
+                    <button type="submit" class="btn btn-primary" id="submit-quiz-btn" style="width:100%; padding:16px;">
                         ➡️ Submit & Next
                     </button>
                 </div>
@@ -68,6 +77,37 @@
         </div>
 
     </div>
+
+    <script>
+        // Interactive word chip clicking
+        let selectedWords = [];
+        let chipHistory = [];
+
+        function addWord(chip) {
+            if (chip.classList.contains('used')) return;
+            chip.classList.add('used');
+            chipHistory.push(chip);
+            selectedWords.push(chip.textContent.trim());
+            document.getElementById('answer').value = selectedWords.join(' ');
+        }
+
+        function undoWord() {
+            if (chipHistory.length === 0) return;
+            const lastChip = chipHistory.pop();
+            lastChip.classList.remove('used');
+            selectedWords.pop();
+            document.getElementById('answer').value = selectedWords.join(' ');
+        }
+
+        function clearAnswer() {
+            selectedWords = [];
+            chipHistory = [];
+            document.getElementById('answer').value = '';
+            document.querySelectorAll('.word-chip').forEach(chip => {
+                chip.classList.remove('used');
+            });
+        }
+    </script>
 
 </body>
 </html>
