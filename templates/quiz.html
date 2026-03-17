@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Word Quiz - Unscramble jumbled words into correct sentences">
+    <title>Quiz Session {{ level }} | English Learning Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-quiz">
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container-col">
+
+        <div class="top-bar">
+            <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+        </div>
+
+        <div class="glass-card-solid" style="width:100%; max-width:650px;">
+
+            <div class="text-center">
+                <span class="session-badge" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                    🧩 Session {{ level }} of 3
+                </span>
+
+                <h1 class="page-title" style="margin-top:10px;">Question {{ qno + 1 }} of {{ total }}</h1>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: {{ progress }}%;"></div>
+                </div>
+
+                <p style="color:#718096; font-size:0.85rem; margin-bottom:20px;">
+                    Arrange these words into a correct sentence:
+                </p>
+            </div>
+
+            <!-- Jumbled Words as Chips -->
+            <div class="jumbled-words">
+                {% for word in jumbled.split(' / ') %}
+                <span class="word-chip">{{ word }}</span>
+                {% endfor %}
+            </div>
+
+            <!-- Answer Form -->
+            <form method="post" id="quiz-form">
+                <div class="input-group">
+                    <label for="answer">✍️ Your Answer</label>
+                    <input type="text" name="answer" id="answer" class="input-field"
+                           placeholder="Type the correct sentence here..." autocomplete="off">
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:16px;">
+                        ➡️ Submit & Next
+                    </button>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

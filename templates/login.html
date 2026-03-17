@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to the English Learning Platform - Grammar, Quiz & AI Chat">
+    <title>Welcome | English Learning Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-login">
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <div class="glass-card-solid login-card">
+
+            <div class="text-center mb-20">
+                <div style="font-size:3rem; margin-bottom:10px;">📚</div>
+                <h1 class="page-title">English Learning</h1>
+                <p style="color:#718096; font-size:0.95rem;">Start your grammar journey today!</p>
+            </div>
+
+            {% if error %}
+            <div class="error-msg">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" id="login-form">
+
+                <div class="input-group" style="animation-delay: 0.2s;">
+                    <label for="name">👤 Your Name</label>
+                    <input type="text" name="name" id="name" class="input-field"
+                           placeholder="Enter your name" autocomplete="name">
+                </div>
+
+                <div class="input-group" style="animation-delay: 0.4s;">
+                    <label for="email">✉️ Email Address</label>
+                    <input type="email" name="email" id="email" class="input-field"
+                           placeholder="Enter your email" autocomplete="email">
+                </div>
+
+                <div class="text-center mt-20">
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:16px;">
+                        🚀 Let's Start Learning!
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

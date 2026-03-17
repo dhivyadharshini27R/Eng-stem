@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard - Access Grammar Checker, AI Chat, and Quiz">
+    <title>Dashboard | English Learning Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-dashboard">
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container-col">
+
+        <div class="welcome-banner">
+            <h1 class="page-title-white" style="font-size:3rem;">🎓 Dashboard</h1>
+            <p class="welcome-name">Welcome back, <strong>{{ name }}</strong>! Choose your learning adventure.</p>
+        </div>
+
+        <div class="cards-grid">
+
+            <!-- Grammar Checker Card -->
+            <a href="/grammar" class="feature-card" id="card-grammar">
+                <span class="card-icon">✏️</span>
+                <h2 class="card-title">Grammar Checker</h2>
+                <p class="card-desc">Check and correct your sentences using smart grammar rules. Learn from your mistakes!</p>
+            </a>
+
+            <!-- AI Chat Card -->
+            <a href="/chat" class="feature-card" id="card-chat">
+                <span class="card-icon">🤖</span>
+                <h2 class="card-title">AI Chat</h2>
+                <p class="card-desc">Ask any question about English grammar, vocabulary, and language. Get instant answers!</p>
+            </a>
+
+            <!-- Quiz Card -->
+            <a href="/quiz" class="feature-card" id="card-quiz">
+                <span class="card-icon">🧩</span>
+                <h2 class="card-title">Word Quiz</h2>
+                <p class="card-desc">Unscramble jumbled words into correct sentences. 3 exciting sessions await you!</p>
+            </a>
+
+        </div>
+
+        <div class="mt-20" style="animation: fadeIn 1s ease-out 0.8s both;">
+            <a href="/logout" class="btn-back">← Logout</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

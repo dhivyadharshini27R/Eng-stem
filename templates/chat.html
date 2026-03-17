@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Chat - Ask questions and learn English grammar interactively">
+    <title>AI Chat | English Learning Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-chat">
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container-col">
+
+        <div class="top-bar">
+            <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+        </div>
+
+        <div class="text-center mb-20">
+            <h1 class="page-title-white" style="font-size:2.2rem;">🤖 AI Learning Assistant</h1>
+            <p class="subtitle">Ask me anything about English grammar & language!</p>
+        </div>
+
+        <div class="chat-container">
+
+            {% if question %}
+            <!-- User Question -->
+            <div class="chat-bubble chat-question">
+                <div class="chat-label">You asked:</div>
+                {{ question }}
+            </div>
+
+            <!-- AI Answer -->
+            <div class="chat-bubble chat-answer">
+                <div class="chat-label" style="color: var(--primary);">🤖 AI Answer:</div>
+                {{ answer | safe }}
+            </div>
+            {% endif %}
+
+            <!-- Input Area -->
+            <div class="glass-card-solid" style="padding: 24px;">
+                <form method="post" id="chat-form">
+                    <div class="input-group" style="margin-bottom:14px;">
+                        <label for="question">💬 Your Question</label>
+                        <textarea name="question" id="question" class="input-field"
+                                  placeholder="e.g., What is a noun? / Explain tenses / What is grammar?"
+                                  rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">
+                        🚀 Ask AI
+                    </button>
+                </form>
+
+                <div class="text-center mt-10" style="margin-top: 16px;">
+                    <p style="color:#718096; font-size:0.8rem;">
+                        💡 Try asking about: <strong>grammar</strong>, <strong>tense</strong>, <strong>noun</strong>,
+                        <strong>verb</strong>, <strong>adjective</strong>, <strong>pronoun</strong>,
+                        <strong>vocabulary</strong>, <strong>spelling</strong>, <strong>punctuation</strong>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
